@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mapping-1",
+    "scope": "west",
+    "role": "wildlife-monitoring",
+    "effective": 20
+  },
+  {
+    "id": "authorized-job",
+    "scope": "shared",
+    "period": [
+      33,
+      43
+    ],
+    "role": "daily-sync"
+  },
+  {
+    "id": "confirmed-origin",
+    "trace": "segment-E",
+    "scope": "west",
+    "received_at": 53
+  }
+]

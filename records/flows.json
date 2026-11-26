@@ -1,0 +1,55 @@
+[
+  {
+    "id": "sample-a",
+    "collector": "a",
+    "scope": "west",
+    "interval": [
+      30,
+      40
+    ],
+    "count": 620,
+    "sampling": [
+      1,
+      2
+    ],
+    "trace": "segment-E"
+  },
+  {
+    "id": "sample-b",
+    "collector": "b",
+    "scope": "shared",
+    "interval": [
+      30,
+      40
+    ],
+    "count": 310,
+    "sampling": [
+      1,
+      4
+    ],
+    "trace": "segment-E"
+  },
+  {
+    "id": "rate-change",
+    "collector": "a",
+    "at": 40,
+    "sampling": [
+      1,
+      5
+    ]
+  },
+  {
+    "id": "sample-c",
+    "collector": "a",
+    "scope": "unknown",
+    "interval": [
+      40,
+      50
+    ],
+    "count": 400,
+    "sampling": [
+      1,
+      5
+    ]
+  }
+]

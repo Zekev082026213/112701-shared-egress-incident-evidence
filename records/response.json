@@ -1,0 +1,25 @@
+[
+  {
+    "id": "case-e",
+    "trace": "segment-E",
+    "decision": "partial_review"
+  },
+  {
+    "id": "mitigate-1",
+    "scope": "west",
+    "until": 75,
+    "protected": [
+      "daily-sync"
+    ],
+    "approval": "recorded"
+  },
+  {
+    "id": "restore-1",
+    "for": "mitigate-1",
+    "scope": "west",
+    "at": 77,
+    "checked": [
+      "collector-a"
+    ]
+  }
+]
