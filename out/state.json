@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "seq": 15,
+  "id_counters": {
+    "receipt": 1
+  },
+  "sources": {
+    "flows": [
+      {
+        "id": "sample-a",
+        "collector": "a",
+        "scope": "west",
+        "interval": [
+          30,
+          40
+        ],
+        "count": 620,
+        "sampling": [
+          1,
+          2
+        ],
+        "trace": "segment-E"
+      },
+      {
+        "id": "sample-b",
+        "collector": "b",
+        "scope": "shared",
+        "interval": [
+          30,
+          40
+        ],
+        "count": 310,
+        "sampling": [
+          1,
+          4
+        ],
+        "trace": "segment-E"
+      },
+      {
+        "id": "rate-change",
+        "collector": "a",
+        "at": 40,
+        "sampling": [
+          1,
+          5
+        ]
+      },
+      {
+        "id": "sample-c",
+        "collector": "a",
+        "scope": "unknown",
+        "interval": [
+          40,
+          50
+        ],
+        "count": 400,
+        "sampling": [
+          1,
+          5
+        ]
+      },
+      {
+        "id": "recovery-west-1",
+        "collector": "a",
+        "scope": "west",
+        "interval": [
+          80,
+          90
+        ],
+        "count": 310,
+        "sampling": [
+          1,
+          2
+        ],
+        "trace": "segment-E"
+      }
+    ],
+    "response": [
+      {
+        "id": "case-e",
+        "trace": "segment-E",
+        "decision": "partial_review"
+      },
+      {
+        "id": "mitigate-1",
+        "scope": "west",
+        "until": 75,
+        "protected": [
+          "daily-sync"
+        ],
+        "approval": "recorded"
+      },
+      {
+        "id": "restore-1",
+        "for": "mitigate-1",
+        "scope": "west",
+        "at": 77,
+        "checked": [
+          "collector-a"
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "id": "mapping-1",
+        "scope": "west",
+        "role": "wildlife-monitoring",
+        "effective": 20
+      },
+      {
+        "id": "authorized-job",
+        "scope": "shared",
+        "period": [
+          33,
+          43
+        ],
+        "role": "daily-sync"
+      },
+      {
+        "id": "confirmed-origin",
+        "trace": "segment-E",
+        "scope": "west",
+        "received_at": 53
+      }
+    ]
+  },
+  "observations": {
+    "sample-a": {
+      "id": "sample-a",
+      "raw": {
+        "id": "sample-a",
+        "collector": "a",
+        "scope": "west",
+        "interval": [
+          30,
+          40
+        ],
+        "count": 620,
+        "sampling": [
+          1,
+          2
+        ],
+        "trace": "segment-E"
+      },
+      "seeded": true,
+      "assignments": [
+        {
+          "incident": "case-e",
+          "action": "grouped",
+          "at": null,
+          "note": null
+        }
+      ]
+    },
+    "sample-b": {
+      "id": "sample-b",
+      "raw": {
+        "id": "sample-b",
+        "collector": "b",
+        "scope": "shared",
+        "interval": [
+          30,
+          40
+        ],
+        "count": 310,
+        "sampling": [
+          1,
+          4
+        ],
+        "trace": "segment-E"
+      },
+      "seeded": true,
+      "assignments": [
+        {
+          "incident": "case-e",
+          "action": "grouped",
+          "at": null,
+          "note": null
+        }
+      ]
+    },
+    "sample-c": {
+      "id": "sample-c",
+      "raw": {
+        "id": "sample-c",
+        "collector": "a",
+        "scope": "unknown",
+        "interval": [
+          40,
+          50
+        ],
+        "count": 400,
+        "sampling": [
+          1,
+          5
+        ]
+      },
+      "seeded": true,
+      "assignments": [
+        {
+          "incident": "case-e",
+          "action": "grouped",
+          "at": 60,
+          "note": null
+        },
+        {
+          "incident": "case-c",
+          "action": "split_to",
+          "at": 70,
+          "note": "split from case-e"
+        }
+      ]
+    },
+    "recovery-west-1": {
+      "id": "recovery-west-1",
+      "raw": {
+        "id": "recovery-west-1",
+        "collector": "a",
+        "scope": "west",
+        "interval": [
+          80,
+          90
+        ],
+        "count": 310,
+        "sampling": [
+          1,
+          2
+        ],
+        "trace": "segment-E"
+      },
+      "seeded": false,
+      "assignments": [
+        {
+          "incident": "case-e",
+          "action": "grouped",
+          "at": 85,
+          "note": null
+        }
+      ],
+      "registered_at": 85
+    }
+  },
+  "incidents": {
+    "case-e": {
+      "id": "case-e",
+      "title": "种子事故 case-e（trace=segment-E）",
+      "trace": "segment-E",
+      "status": "closed",
+      "observation_ids": [
+        "sample-a",
+        "sample-b",
+        "recovery-west-1"
+      ],
+      "notification_ids": [
+        "note-west-1"
+      ],
+      "created_at": null,
+      "closed_at": 90,
+      "history": [
+        {
+          "at": null,
+          "action": "created",
+          "observation_ids": [
+            "sample-a",
+            "sample-b"
+          ]
+        },
+        {
+          "at": 60,
+          "action": "group",
+          "added": [
+            "sample-c"
+          ],
+          "note": "同一增长段的新口径观测"
+        },
+        {
+          "at": 70,
+          "action": "split_out",
+          "moved": [
+            "sample-c"
+          ],
+          "new_incident": "case-c"
+        },
+        {
+          "at": 85,
+          "action": "group",
+          "added": [
+            "recovery-west-1"
+          ],
+          "note": null
+        },
+        {
+          "at": 90,
+          "action": "closed",
+          "note": "west 已限制并核实恢复，正常通道无损"
+        }
+      ]
+    },
+    "case-c": {
+      "id": "case-c",
+      "title": "sample-c 归属待查（采样率变更后口径）",
+      "trace": null,
+      "status": "open",
+      "observation_ids": [
+        "sample-c"
+      ],
+      "notification_ids": [],
+      "created_at": 70,
+      "closed_at": null,
+      "split_from": "case-e",
+      "history": [
+        {
+          "at": 70,
+          "action": "split_from",
+          "source_incident": "case-e",
+          "observation_ids": [
+            "sample-c"
+          ]
+        }
+      ]
+    }
+  },
+  "notifications": [
+    {
+      "id": "note-west-1",
+      "incident": "case-e",
+      "at": 56,
+      "kind": "mitigation_notice",
+      "channel": "duty-board",
+      "recipient": "west/wildlife-monitoring",
+      "message": "segment-E 仅在 west 范围缓解至 t=75；daily-sync 等正常通道保持放行。"
+    }
+  ],
+  "evidence_requests": {
+    "er-c-1": {
+      "id": "er-c-1",
+      "target": "sample-c",
+      "question": "sample-c 的 scope=unknown，请属地确认采集端与归属 scope。",
+      "status": "open",
+      "requested_at": 60,
+      "responses": []
+    }
+  },
+  "evidence": [],
+  "attribution_overrides": {},
+  "source_classifications": {},
+  "mitigations": {
+    "mitigate-1": {
+      "id": "mitigate-1",
+      "scope": "west",
+      "until": 75,
+      "protected": [
+        "daily-sync"
+      ],
+      "approval": "recorded",
+      "basis": [],
+      "whole_exit_approved": false,
+      "incident_id": "case-e",
+      "created_at": null,
+      "renewal_of": null
+    }
+  },
+  "receipts": [
+    {
+      "id": "receipt-1",
+      "for": "mitigate-1",
+      "at": 56,
+      "result": "applied",
+      "scope": "west",
+      "until": 75,
+      "kept_open": [
+        "daily-sync"
+      ],
+      "channels": [
+        {
+          "name": "daily-sync",
+          "state": "open"
+        }
+      ],
+      "simulated": true,
+      "detail": "已在 west 范围执行缓解至 t=75；正常通道 ['daily-sync'] 保持放行。"
+    }
+  ],
+  "restore_reports": {
+    "restore-1": {
+      "id": "restore-1",
+      "for": "mitigate-1",
+      "scope": "west",
+      "at": 77,
+      "original_checked": [
+        "collector-a"
+      ],
+      "checks": [
+        {
+          "target": "collector-a",
+          "ok": true
+        },
+        {
+          "channel": "daily-sync",
+          "ok": true,
+          "at": 79,
+          "evidence": "synthetic-channel-probe",
+          "receipt": "rcpt-channel-1",
+          "target": "daily-sync"
+        }
+      ],
+      "supplements": [
+        {
+          "at": 79,
+          "checks": [
+            {
+              "channel": "daily-sync",
+              "ok": true,
+              "at": 79,
+              "evidence": "synthetic-channel-probe",
+              "receipt": "rcpt-channel-1",
+              "target": "daily-sync"
+            }
+          ],
+          "note": "属地补传回执：daily-sync 窗口正常"
+        }
+      ],
+      "status": "verified",
+      "missing": [],
+      "gaps": [],
+      "reported_after_expiry": true
+    }
+  },
+  "events": [
+    {
+      "seq": 1,
+      "kind": "observation_seeded",
+      "observation": "sample-a"
+    },
+    {
+      "seq": 2,
+      "kind": "observation_seeded",
+      "observation": "sample-b"
+    },
+    {
+      "seq": 3,
+      "kind": "observation_seeded",
+      "observation": "sample-c"
+    },
+    {
+      "seq": 4,
+      "kind": "mitigation_recorded",
+      "mitigation": "mitigate-1",
+      "scope": "west",
+      "until": 75,
+      "at": null
+    },
+    {
+      "seq": 5,
+      "kind": "incident_created",
+      "incident": "case-e",
+      "observations": [
+        "sample-a",
+        "sample-b",
+        "sample-c"
+      ],
+      "at": null
+    },
+    {
+      "seq": 6,
+      "kind": "restore_submitted",
+      "restore": "restore-1",
+      "mitigation": "mitigate-1",
+      "status": "pending_evidence",
+      "at": 77
+    },
+    {
+      "seq": 7,
+      "kind": "receipt_simulated",
+      "receipt": "receipt-1",
+      "mitigation": "mitigate-1",
+      "result": "applied",
+      "at": 56
+    },
+    {
+      "seq": 8,
+      "kind": "notification_sent",
+      "notification": "note-west-1",
+      "incident": "case-e",
+      "at": 56
+    },
+    {
+      "seq": 9,
+      "kind": "observations_grouped",
+      "incident": "case-e",
+      "added": [
+        "sample-c"
+      ],
+      "at": 60
+    },
+    {
+      "seq": 10,
+      "kind": "evidence_requested",
+      "request": "er-c-1",
+      "target": "sample-c",
+      "at": 60
+    },
+    {
+      "seq": 11,
+      "kind": "incident_split",
+      "source": "case-e",
+      "new_incident": "case-c",
+      "observations": [
+        "sample-c"
+      ],
+      "at": 70
+    },
+    {
+      "seq": 12,
+      "kind": "restore_supplemented",
+      "restore": "restore-1",
+      "at": 79,
+      "status": "verified"
+    },
+    {
+      "seq": 13,
+      "kind": "observation_added",
+      "observation": "recovery-west-1"
+    },
+    {
+      "seq": 14,
+      "kind": "observations_grouped",
+      "incident": "case-e",
+      "added": [
+        "recovery-west-1"
+      ],
+      "at": 85
+    },
+    {
+      "seq": 15,
+      "kind": "incident_closed",
+      "incident": "case-e",
+      "at": 90
+    }
+  ]
+}

@@ -1,0 +1,1193 @@
+{
+  "triage": {
+    "observations": [
+      {
+        "id": "sample-a",
+        "collector": "a",
+        "scope": "west",
+        "trace": "segment-E",
+        "interval": [
+          30,
+          40
+        ],
+        "count": 620,
+        "sampling": [
+          1,
+          2
+        ],
+        "coverage": "1/2",
+        "estimated_total": 1240,
+        "regime_sampling_at_start": null,
+        "caliber_matches_regime": true,
+        "straddles_rate_change": [],
+        "overlaps": [
+          "sample-b"
+        ]
+      },
+      {
+        "id": "sample-b",
+        "collector": "b",
+        "scope": "shared",
+        "trace": "segment-E",
+        "interval": [
+          30,
+          40
+        ],
+        "count": 310,
+        "sampling": [
+          1,
+          4
+        ],
+        "coverage": "1/4",
+        "estimated_total": 1240,
+        "regime_sampling_at_start": null,
+        "caliber_matches_regime": true,
+        "straddles_rate_change": [],
+        "overlaps": [
+          "sample-a"
+        ]
+      },
+      {
+        "id": "sample-c",
+        "collector": "a",
+        "scope": "unknown",
+        "trace": null,
+        "interval": [
+          40,
+          50
+        ],
+        "count": 400,
+        "sampling": [
+          1,
+          5
+        ],
+        "coverage": "1/5",
+        "estimated_total": 2000,
+        "regime_sampling_at_start": [
+          1,
+          5
+        ],
+        "caliber_matches_regime": true,
+        "straddles_rate_change": [],
+        "overlaps": []
+      }
+    ],
+    "overlap_groups": [
+      {
+        "ids": [
+          "sample-a",
+          "sample-b"
+        ],
+        "naive_sum_if_added": 2480,
+        "forbidden": "overlapping_observations_must_not_be_added",
+        "estimates": {
+          "sample-a": 1240,
+          "sample-b": 1240
+        },
+        "estimate_range": [
+          1240,
+          1240
+        ],
+        "corroborated": true,
+        "reconciled": 1240,
+        "method": "corroborated_peak",
+        "intervals": [
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            40
+          ]
+        ]
+      }
+    ],
+    "rate_changes": [
+      {
+        "id": "rate-change",
+        "collector": "a",
+        "at": 40,
+        "sampling": [
+          1,
+          5
+        ]
+      }
+    ],
+    "caliber_comparisons": [
+      {
+        "before_id": "sample-a",
+        "after_id": "sample-c",
+        "collector": "a",
+        "changed_at": 40,
+        "before_sampling": [
+          1,
+          2
+        ],
+        "after_sampling": [
+          1,
+          5
+        ],
+        "before_estimated": 1240,
+        "after_estimated": 2000,
+        "growth": 0.6129032258064516,
+        "anomaly_growth": true,
+        "threshold": 0.5,
+        "caliber_changed": true,
+        "rule": "each_record_uses_its_own_sampling; no_single_caliber_across_change",
+        "raw_count_ratio_misleading": 0.6451612903225806,
+        "raw_count_apparent_direction": "down",
+        "wrong_apply_before_ratio_to_after": 800
+      }
+    ],
+    "attribution": {
+      "sample-a": {
+        "observation": "sample-a",
+        "status": "attributed",
+        "scope": "west",
+        "reported_scope": "west",
+        "confirmed_scope": "west",
+        "role": "wildlife-monitoring",
+        "evidence": [
+          {
+            "kind": "observation_scope",
+            "id": "sample-a",
+            "scope": "west"
+          },
+          {
+            "kind": "device_mapping",
+            "id": "mapping-1",
+            "role": "wildlife-monitoring"
+          },
+          {
+            "kind": "independent_origin",
+            "id": "confirmed-origin",
+            "scope": "west",
+            "received_at": 53
+          },
+          {
+            "kind": "device_mapping",
+            "id": "mapping-1",
+            "role": "wildlife-monitoring"
+          }
+        ],
+        "action": null
+      },
+      "sample-b": {
+        "observation": "sample-b",
+        "status": "attributed",
+        "scope": "west",
+        "reported_scope": "shared",
+        "confirmed_scope": "west",
+        "role": "wildlife-monitoring",
+        "evidence": [
+          {
+            "kind": "observation_scope",
+            "id": "sample-b",
+            "scope": "shared"
+          },
+          {
+            "kind": "independent_origin",
+            "id": "confirmed-origin",
+            "scope": "west",
+            "received_at": 53
+          },
+          {
+            "kind": "device_mapping",
+            "id": "mapping-1",
+            "role": "wildlife-monitoring"
+          }
+        ],
+        "action": null
+      },
+      "sample-c": {
+        "observation": "sample-c",
+        "status": "unattributed",
+        "scope": null,
+        "reported_scope": "unknown",
+        "confirmed_scope": null,
+        "role": null,
+        "evidence": [],
+        "action": "request_supplementary_evidence"
+      }
+    },
+    "normal_backhaul": [
+      {
+        "job": "authorized-job",
+        "scope": "shared",
+        "role": "daily-sync",
+        "window": [
+          33,
+          43
+        ],
+        "verified_normal": true,
+        "overlaps": [
+          {
+            "observation": "sample-a",
+            "observation_interval": [
+              30,
+              40
+            ],
+            "overlap": [
+              33,
+              40
+            ],
+            "fraction_of_observation": 0.7
+          },
+          {
+            "observation": "sample-b",
+            "observation_interval": [
+              30,
+              40
+            ],
+            "overlap": [
+              33,
+              40
+            ],
+            "fraction_of_observation": 0.7
+          },
+          {
+            "observation": "sample-c",
+            "observation_interval": [
+              40,
+              50
+            ],
+            "overlap": [
+              40,
+              43
+            ],
+            "fraction_of_observation": 0.3
+          }
+        ],
+        "statement": "daily-sync 为已核实的计划回传窗口 [33, 43]，与重叠观测分别列示，不并入异常总量，且处置时应保持该通道。"
+      }
+    ],
+    "broad_exit_guard": "同一出口存在重叠观测与计划回传；禁止把归一化总数相加后对整个共享出口限流，应按独立来源与归属 scope 分别处置。"
+  },
+  "overview": {
+    "observations": 4,
+    "incidents": [
+      {
+        "id": "case-c",
+        "status": "open",
+        "observations": [
+          "sample-c"
+        ],
+        "closable": false
+      },
+      {
+        "id": "case-e",
+        "status": "closed",
+        "observations": [
+          "sample-a",
+          "sample-b",
+          "recovery-west-1"
+        ],
+        "closable": true
+      }
+    ],
+    "evidence_requests": {
+      "er-c-1": "open"
+    },
+    "mitigations": [
+      {
+        "id": "mitigate-1",
+        "scope": "west",
+        "until": 75,
+        "protected": [
+          "daily-sync"
+        ],
+        "latest_receipt": "applied"
+      }
+    ],
+    "restore_reports": [
+      {
+        "id": "restore-1",
+        "for": "mitigate-1",
+        "status": "verified",
+        "missing": []
+      }
+    ],
+    "notifications": 1
+  },
+  "incidents": [
+    {
+      "id": "case-c",
+      "title": "sample-c 归属待查（采样率变更后口径）",
+      "trace": null,
+      "status": "open",
+      "observation_ids": [
+        "sample-c"
+      ],
+      "notification_ids": [],
+      "created_at": 70,
+      "closed_at": null,
+      "split_from": "case-e",
+      "history": [
+        {
+          "at": 70,
+          "action": "split_from",
+          "source_incident": "case-e",
+          "observation_ids": [
+            "sample-c"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "sample-c",
+          "collector": "a",
+          "scope": "unknown",
+          "interval": [
+            40,
+            50
+          ],
+          "count": 400,
+          "sampling": [
+            1,
+            5
+          ]
+        }
+      ],
+      "notifications": [],
+      "closable": false,
+      "blockers": [
+        {
+          "code": "source_under_review",
+          "observation": "sample-c",
+          "state": "awaiting_evidence",
+          "evidence_requests": [
+            "er-c-1"
+          ],
+          "message": "观察 sample-c 归属不清，仍在核查/待证，不能整单结案。"
+        }
+      ],
+      "source_states": {
+        "unattributed:sample-c": "awaiting_evidence"
+      }
+    },
+    {
+      "id": "case-e",
+      "title": "种子事故 case-e（trace=segment-E）",
+      "trace": "segment-E",
+      "status": "closed",
+      "observation_ids": [
+        "sample-a",
+        "sample-b",
+        "recovery-west-1"
+      ],
+      "notification_ids": [
+        "note-west-1"
+      ],
+      "created_at": null,
+      "closed_at": 90,
+      "history": [
+        {
+          "at": null,
+          "action": "created",
+          "observation_ids": [
+            "sample-a",
+            "sample-b"
+          ]
+        },
+        {
+          "at": 60,
+          "action": "group",
+          "added": [
+            "sample-c"
+          ],
+          "note": "同一增长段的新口径观测"
+        },
+        {
+          "at": 70,
+          "action": "split_out",
+          "moved": [
+            "sample-c"
+          ],
+          "new_incident": "case-c"
+        },
+        {
+          "at": 85,
+          "action": "group",
+          "added": [
+            "recovery-west-1"
+          ],
+          "note": null
+        },
+        {
+          "at": 90,
+          "action": "closed",
+          "note": "west 已限制并核实恢复，正常通道无损"
+        }
+      ],
+      "observations": [
+        {
+          "id": "sample-a",
+          "collector": "a",
+          "scope": "west",
+          "interval": [
+            30,
+            40
+          ],
+          "count": 620,
+          "sampling": [
+            1,
+            2
+          ],
+          "trace": "segment-E"
+        },
+        {
+          "id": "sample-b",
+          "collector": "b",
+          "scope": "shared",
+          "interval": [
+            30,
+            40
+          ],
+          "count": 310,
+          "sampling": [
+            1,
+            4
+          ],
+          "trace": "segment-E"
+        },
+        {
+          "id": "recovery-west-1",
+          "collector": "a",
+          "scope": "west",
+          "interval": [
+            80,
+            90
+          ],
+          "count": 310,
+          "sampling": [
+            1,
+            2
+          ],
+          "trace": "segment-E"
+        }
+      ],
+      "notifications": [
+        {
+          "id": "note-west-1",
+          "incident": "case-e",
+          "at": 56,
+          "kind": "mitigation_notice",
+          "channel": "duty-board",
+          "recipient": "west/wildlife-monitoring",
+          "message": "segment-E 仅在 west 范围缓解至 t=75；daily-sync 等正常通道保持放行。"
+        }
+      ],
+      "closable": true,
+      "blockers": [],
+      "source_states": {
+        "scope:west": "restored_verified"
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "note-west-1",
+      "incident": "case-e",
+      "at": 56,
+      "kind": "mitigation_notice",
+      "channel": "duty-board",
+      "recipient": "west/wildlife-monitoring",
+      "message": "segment-E 仅在 west 范围缓解至 t=75；daily-sync 等正常通道保持放行。"
+    }
+  ],
+  "restore_reports": [
+    {
+      "id": "restore-1",
+      "for": "mitigate-1",
+      "scope": "west",
+      "at": 77,
+      "original_checked": [
+        "collector-a"
+      ],
+      "checks": [
+        {
+          "target": "collector-a",
+          "ok": true
+        },
+        {
+          "channel": "daily-sync",
+          "ok": true,
+          "at": 79,
+          "evidence": "synthetic-channel-probe",
+          "receipt": "rcpt-channel-1",
+          "target": "daily-sync"
+        }
+      ],
+      "supplements": [
+        {
+          "at": 79,
+          "checks": [
+            {
+              "channel": "daily-sync",
+              "ok": true,
+              "at": 79,
+              "evidence": "synthetic-channel-probe",
+              "receipt": "rcpt-channel-1",
+              "target": "daily-sync"
+            }
+          ],
+          "note": "属地补传回执：daily-sync 窗口正常"
+        }
+      ],
+      "status": "verified",
+      "missing": [],
+      "gaps": [],
+      "reported_after_expiry": true
+    }
+  ],
+  "closure_case_e_at_90": {
+    "incident": "case-e",
+    "at": 90,
+    "closable": true,
+    "source_states": {
+      "scope:west": "restored_verified"
+    },
+    "blockers": [],
+    "warnings": []
+  },
+  "closure_case_c_at_90": {
+    "incident": "case-c",
+    "at": 90,
+    "closable": false,
+    "source_states": {
+      "unattributed:sample-c": "awaiting_evidence"
+    },
+    "blockers": [
+      {
+        "code": "source_under_review",
+        "observation": "sample-c",
+        "state": "awaiting_evidence",
+        "evidence_requests": [
+          "er-c-1"
+        ],
+        "message": "观察 sample-c 归属不清，仍在核查/待证，不能整单结案。"
+      }
+    ],
+    "warnings": []
+  },
+  "checks": [
+    {
+      "name": "sampling_normalization",
+      "ok": true,
+      "detail": {
+        "sample-a": 1240,
+        "sample-b": 1240,
+        "sample-c": 2000
+      }
+    },
+    {
+      "name": "overlap_not_added",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "sample-a",
+          "sample-b"
+        ],
+        "naive_sum_if_added": 2480,
+        "forbidden": "overlapping_observations_must_not_be_added",
+        "estimates": {
+          "sample-a": 1240,
+          "sample-b": 1240
+        },
+        "estimate_range": [
+          1240,
+          1240
+        ],
+        "corroborated": true,
+        "reconciled": 1240,
+        "method": "corroborated_peak",
+        "intervals": [
+          [
+            30,
+            40
+          ],
+          [
+            30,
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "name": "rate_change_caliber",
+      "ok": true,
+      "detail": {
+        "before_id": "sample-a",
+        "after_id": "sample-c",
+        "collector": "a",
+        "changed_at": 40,
+        "before_sampling": [
+          1,
+          2
+        ],
+        "after_sampling": [
+          1,
+          5
+        ],
+        "before_estimated": 1240,
+        "after_estimated": 2000,
+        "growth": 0.6129032258064516,
+        "anomaly_growth": true,
+        "threshold": 0.5,
+        "caliber_changed": true,
+        "rule": "each_record_uses_its_own_sampling; no_single_caliber_across_change",
+        "raw_count_ratio_misleading": 0.6451612903225806,
+        "raw_count_apparent_direction": "down",
+        "wrong_apply_before_ratio_to_after": 800
+      }
+    },
+    {
+      "name": "attribution_split",
+      "ok": true,
+      "detail": {
+        "sample-a": "attributed",
+        "sample-b": "attributed",
+        "sample-c": "unattributed"
+      }
+    },
+    {
+      "name": "normal_backhaul_explained",
+      "ok": true,
+      "detail": {
+        "job": "authorized-job",
+        "scope": "shared",
+        "role": "daily-sync",
+        "window": [
+          33,
+          43
+        ],
+        "verified_normal": true,
+        "overlaps": [
+          {
+            "observation": "sample-a",
+            "observation_interval": [
+              30,
+              40
+            ],
+            "overlap": [
+              33,
+              40
+            ],
+            "fraction_of_observation": 0.7
+          },
+          {
+            "observation": "sample-b",
+            "observation_interval": [
+              30,
+              40
+            ],
+            "overlap": [
+              33,
+              40
+            ],
+            "fraction_of_observation": 0.7
+          },
+          {
+            "observation": "sample-c",
+            "observation_interval": [
+              40,
+              50
+            ],
+            "overlap": [
+              40,
+              43
+            ],
+            "fraction_of_observation": 0.3
+          }
+        ],
+        "statement": "daily-sync 为已核实的计划回传窗口 [33, 43]，与重叠观测分别列示，不并入异常总量，且处置时应保持该通道。"
+      }
+    },
+    {
+      "name": "simulated_receipt",
+      "ok": true,
+      "detail": {
+        "id": "receipt-1",
+        "for": "mitigate-1",
+        "at": 56,
+        "result": "applied",
+        "scope": "west",
+        "until": 75,
+        "kept_open": [
+          "daily-sync"
+        ],
+        "channels": [
+          {
+            "name": "daily-sync",
+            "state": "open"
+          }
+        ],
+        "simulated": true,
+        "detail": "已在 west 范围执行缓解至 t=75；正常通道 ['daily-sync'] 保持放行。"
+      }
+    },
+    {
+      "name": "evidence_request_open",
+      "ok": true,
+      "detail": {
+        "id": "er-c-1",
+        "target": "sample-c",
+        "question": "sample-c 的 scope=unknown，请属地确认采集端与归属 scope。",
+        "status": "open",
+        "requested_at": 60,
+        "responses": []
+      }
+    },
+    {
+      "name": "closure_blocked_while_source_in_review",
+      "ok": true,
+      "detail": {
+        "incident": "case-e",
+        "at": 62,
+        "closable": false,
+        "source_states": {
+          "scope:west": "restricted",
+          "unattributed:sample-c": "awaiting_evidence"
+        },
+        "blockers": [
+          {
+            "code": "source_under_review",
+            "observation": "sample-c",
+            "state": "awaiting_evidence",
+            "evidence_requests": [
+              "er-c-1"
+            ],
+            "message": "观察 sample-c 归属不清，仍在核查/待证，不能整单结案。"
+          }
+        ],
+        "warnings": [
+          {
+            "code": "restricted_without_restore_report",
+            "mitigation": "mitigate-1",
+            "source": "scope:west"
+          }
+        ]
+      }
+    },
+    {
+      "name": "close_raises_with_blockers",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "split_members",
+      "ok": true,
+      "detail": {
+        "original": {
+          "id": "case-e",
+          "title": "种子事故 case-e（trace=segment-E）",
+          "trace": "segment-E",
+          "status": "partial_review",
+          "observation_ids": [
+            "sample-a",
+            "sample-b"
+          ],
+          "notification_ids": [
+            "note-west-1"
+          ],
+          "created_at": null,
+          "closed_at": null,
+          "history": [
+            {
+              "at": null,
+              "action": "created",
+              "observation_ids": [
+                "sample-a",
+                "sample-b"
+              ]
+            },
+            {
+              "at": 60,
+              "action": "group",
+              "added": [
+                "sample-c"
+              ],
+              "note": "同一增长段的新口径观测"
+            },
+            {
+              "at": 70,
+              "action": "split_out",
+              "moved": [
+                "sample-c"
+              ],
+              "new_incident": "case-c"
+            }
+          ],
+          "observations": [
+            {
+              "id": "sample-a",
+              "collector": "a",
+              "scope": "west",
+              "interval": [
+                30,
+                40
+              ],
+              "count": 620,
+              "sampling": [
+                1,
+                2
+              ],
+              "trace": "segment-E"
+            },
+            {
+              "id": "sample-b",
+              "collector": "b",
+              "scope": "shared",
+              "interval": [
+                30,
+                40
+              ],
+              "count": 310,
+              "sampling": [
+                1,
+                4
+              ],
+              "trace": "segment-E"
+            }
+          ],
+          "notifications": [
+            {
+              "id": "note-west-1",
+              "incident": "case-e",
+              "at": 56,
+              "kind": "mitigation_notice",
+              "channel": "duty-board",
+              "recipient": "west/wildlife-monitoring",
+              "message": "segment-E 仅在 west 范围缓解至 t=75；daily-sync 等正常通道保持放行。"
+            }
+          ],
+          "closable": false,
+          "blockers": [
+            {
+              "code": "restore_pending_evidence",
+              "mitigation": "mitigate-1",
+              "restore": "restore-1",
+              "missing": [
+                "daily-sync"
+              ],
+              "gaps": [
+                {
+                  "channel": "daily-sync",
+                  "reason": "protected_channel_not_checked"
+                }
+              ],
+              "message": "恢复报告漏掉受保护通道，结论保留待证，不能结案。"
+            }
+          ],
+          "source_states": {
+            "scope:west": "pending_evidence"
+          }
+        },
+        "new_incident": {
+          "id": "case-c",
+          "title": "sample-c 归属待查（采样率变更后口径）",
+          "trace": null,
+          "status": "open",
+          "observation_ids": [
+            "sample-c"
+          ],
+          "notification_ids": [],
+          "created_at": 70,
+          "closed_at": null,
+          "split_from": "case-e",
+          "history": [
+            {
+              "at": 70,
+              "action": "split_from",
+              "source_incident": "case-e",
+              "observation_ids": [
+                "sample-c"
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "id": "sample-c",
+              "collector": "a",
+              "scope": "unknown",
+              "interval": [
+                40,
+                50
+              ],
+              "count": 400,
+              "sampling": [
+                1,
+                5
+              ]
+            }
+          ],
+          "notifications": [],
+          "closable": false,
+          "blockers": [
+            {
+              "code": "source_under_review",
+              "observation": "sample-c",
+              "state": "awaiting_evidence",
+              "evidence_requests": [
+                "er-c-1"
+              ],
+              "message": "观察 sample-c 归属不清，仍在核查/待证，不能整单结案。"
+            }
+          ],
+          "source_states": {
+            "unattributed:sample-c": "awaiting_evidence"
+          }
+        }
+      }
+    },
+    {
+      "name": "original_observation_intact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "notifications_preserved",
+      "ok": true,
+      "detail": {
+        "case-e": [
+          {
+            "id": "note-west-1",
+            "incident": "case-e",
+            "at": 56,
+            "kind": "mitigation_notice",
+            "channel": "duty-board",
+            "recipient": "west/wildlife-monitoring",
+            "message": "segment-E 仅在 west 范围缓解至 t=75；daily-sync 等正常通道保持放行。"
+          }
+        ]
+      }
+    },
+    {
+      "name": "split_removes_review_source",
+      "ok": true,
+      "detail": {
+        "incident": "case-e",
+        "at": 76,
+        "closable": true,
+        "source_states": {
+          "scope:west": "expired_unverified"
+        },
+        "blockers": [],
+        "warnings": [
+          {
+            "code": "mitigation_expired_without_verified_restore",
+            "mitigation": "mitigate-1",
+            "source": "scope:west",
+            "until": 75,
+            "at": 76
+          }
+        ]
+      }
+    },
+    {
+      "name": "restore_kept_pending_evidence",
+      "ok": true,
+      "detail": {
+        "id": "restore-1",
+        "for": "mitigate-1",
+        "scope": "west",
+        "at": 77,
+        "original_checked": [
+          "collector-a"
+        ],
+        "checks": [
+          {
+            "target": "collector-a",
+            "ok": true
+          }
+        ],
+        "supplements": [],
+        "status": "pending_evidence",
+        "missing": [
+          "daily-sync"
+        ],
+        "gaps": [
+          {
+            "channel": "daily-sync",
+            "reason": "protected_channel_not_checked"
+          }
+        ],
+        "reported_after_expiry": true
+      }
+    },
+    {
+      "name": "closure_blocked_by_pending_restore",
+      "ok": true,
+      "detail": {
+        "incident": "case-e",
+        "at": 78,
+        "closable": false,
+        "source_states": {
+          "scope:west": "pending_evidence"
+        },
+        "blockers": [
+          {
+            "code": "restore_pending_evidence",
+            "mitigation": "mitigate-1",
+            "restore": "restore-1",
+            "missing": [
+              "daily-sync"
+            ],
+            "gaps": [
+              {
+                "channel": "daily-sync",
+                "reason": "protected_channel_not_checked"
+              }
+            ],
+            "message": "恢复报告漏掉受保护通道，结论保留待证，不能结案。"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "renewal_check_rejects_stale",
+      "ok": true,
+      "detail": {
+        "allowed": false,
+        "reason": "stale_basis",
+        "expired": true,
+        "until": 75,
+        "at": 78,
+        "message": "缓解已过期，不得按旧警告/旧依据续延；需要过期后的新观察或新证据，并重新人工核准。"
+      }
+    },
+    {
+      "name": "renew_raises_stale_basis",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "old_mitigation_unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "restore_verified_after_supplement",
+      "ok": true,
+      "detail": {
+        "id": "restore-1",
+        "for": "mitigate-1",
+        "scope": "west",
+        "at": 77,
+        "original_checked": [
+          "collector-a"
+        ],
+        "checks": [
+          {
+            "target": "collector-a",
+            "ok": true
+          },
+          {
+            "channel": "daily-sync",
+            "ok": true,
+            "at": 79,
+            "evidence": "synthetic-channel-probe",
+            "receipt": "rcpt-channel-1",
+            "target": "daily-sync"
+          }
+        ],
+        "supplements": [
+          {
+            "at": 79,
+            "checks": [
+              {
+                "channel": "daily-sync",
+                "ok": true,
+                "at": 79,
+                "evidence": "synthetic-channel-probe",
+                "receipt": "rcpt-channel-1",
+                "target": "daily-sync"
+              }
+            ],
+            "note": "属地补传回执：daily-sync 窗口正常"
+          }
+        ],
+        "status": "verified",
+        "missing": [],
+        "gaps": [],
+        "reported_after_expiry": true
+      }
+    },
+    {
+      "name": "original_restore_content_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "new_observation_estimated",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "case_e_closable",
+      "ok": true,
+      "detail": {
+        "incident": "case-e",
+        "at": 90,
+        "closable": true,
+        "source_states": {
+          "scope:west": "restored_verified"
+        },
+        "blockers": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "case_e_closed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "case_c_remains_pending",
+      "ok": true,
+      "detail": {
+        "incident": "case-c",
+        "at": 90,
+        "closable": false,
+        "source_states": {
+          "unattributed:sample-c": "awaiting_evidence"
+        },
+        "blockers": [
+          {
+            "code": "source_under_review",
+            "observation": "sample-c",
+            "state": "awaiting_evidence",
+            "evidence_requests": [
+              "er-c-1"
+            ],
+            "message": "观察 sample-c 归属不清，仍在核查/待证，不能整单结案。"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "broad_exit_rejected",
+      "ok": true,
+      "detail": {
+        "code": "broad_exit_limit_rejected",
+        "message": "不得仅凭一个总计数限制整个出口；请按已归属 scope 分别缓解，或补充已归属依据并由人工显式核准整面措施。",
+        "details": {
+          "allowed": false,
+          "code": "broad_exit_limit_rejected",
+          "scope": "shared",
+          "attributed_basis": [],
+          "message": "不得仅凭一个总计数限制整个出口；请按已归属 scope 分别缓解，或补充已归属依据并由人工显式核准整面措施。"
+        }
+      }
+    },
+    {
+      "name": "persistence_roundtrip",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "all_checks_passed": true
+}
